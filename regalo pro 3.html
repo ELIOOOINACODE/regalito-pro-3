@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuaderno de Navidad y Año Nuevo ⭐</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #fde68a 0%, #fbcfe8 35%, #bae6fd 70%, #bbf7d0 100%);
+            min-height: 100vh;
+            color: #1e293b;
+        }
+        .hand {
+            font-family: 'Patrick Hand', cursive;
+        }
+        /* Hoja de cuaderno de primaria */
+        .notebook-page {
+            background-color: #fffdf7;
+            background-image:
+                linear-gradient(90deg, transparent 42px, #fda4af 42px, #fda4af 44px, transparent 44px),
+                linear-gradient(#e0f2fe 1px, transparent 1px);
+            background-size: 100% 100%, 100% 30px;
+            box-shadow: 0 18px 40px rgba(30, 41, 59, 0.22);
+            position: relative;
+        }
+        /* Espiral izquierda */
+        .spiral {
+            position: absolute;
+            left: -14px;
+            top: 24px;
+            bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+        .spiral-ring {
+            width: 28px;
+            height: 12px;
+            border: 4px solid #475569;
+            border-radius: 999px;
+            background: #e2e8f0;
+        }
+        /* Estrella brillante */
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 6px #facc15); }
+            50% { transform: scale(1.18) rotate(8deg); filter: drop-shadow(0 0 16px #f59e0b); }
+        }
+        .star-btn {
+            animation: starPulse 1.8s ease-in-out infinite;
+            transition: transform 0.2s;
+        }
+        .star-btn:active {
+            transform: scale(0.85) rotate(-12deg);
+        }
+        /* Transición de página */
+        @keyframes pageIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .page-in {
+            animation: pageIn 0.35s ease;
+        }
+        .polaroid {
+            background: #ffffff;
+            padding: 10px 10px 26px 10px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+            transition: transform 0.25s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.04) rotate(0deg) !important;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6 flex flex-col items-center justify-center">
+
+    <main class="w-full max-w-4xl">
+
+        <!-- PESTAÑAS DE COLORES (COMO SEPARADORES DE CUADERNO) -->
+        <nav id="tabs-bar" class="hidden flex flex-wrap justify-center gap-2 mb-3">
+            <button onclick="goPage('navidad')" id="tab-navidad" class="px-4 py-2 rounded-t-2xl font-bold text-sm border-2 border-b-0 border-rose-500 bg-rose-400 text-white shadow">
+                🎄 Navidad
+            </button>
+            <button onclick="goPage('anonuevo')" id="tab-anonuevo" class="px-4 py-2 rounded-t-2xl font-bold text-sm border-2 border-b-0 border-sky-500 bg-sky-100 text-sky-900">
+                🎆 Año Nuevo
+            </button>
+            <button onclick="goPage('album')" id="tab-album" class="px-4 py-2 rounded-t-2xl font-bold text-sm border-2 border-b-0 border-amber-500 bg-amber-100 text-amber-900">
+                📸 Álbum
+            </button>
+            <button onclick="closeNotebook()" class="px-3 py-2 rounded-t-2xl font-bold text-xs border-2 border-b-0 border-slate-400 bg-white text-slate-700">
+                📕 Portada
+            </button>
+        </nav>
+
+        <!-- PORTADA DEL CUADERNO -->
+        <section id="page-cover" class="bg-blue-500 border-4 border-white rounded-3xl p-8 sm:p-12 text-center shadow-2xl max-w-xl mx-auto page-in relative overflow-hidden">
+            <div class="bg-white/95 rounded-2xl p-6 sm:p-8 border-4 border-dashed border-amber-400">
+                <p class="text-sm font-bold text-rose-500 uppercase tracking-wider mb-2">✨ Regalo Especial ✨</p>
+                <h1 class="text-4xl sm:text-5xl font-bold text-indigo-700 hand mb-3">Mi Cuaderno de Deseos</h1>
+                <p class="text-lg text-slate-700 hand mb-5">
+                    Para: <strong id="cover-profe-name" class="text-rose-600">Profe [Nombre]</strong>
+                </p>
+                <div class="flex justify-center gap-3 text-3xl mb-6">
+                    <span>🎄</span><span>⭐</span><span>🎁</span><span>🖍️</span><span>🎉</span>
+                </div>
+                <button onclick="openNotebook()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-lg px-8 py-3 rounded-full shadow-lg border-2 border-amber-600 transition transform hover:scale-105">
+                    ¡Abrir cuaderno! 📖
+                </button>
+            </div>
+        </section>
+
+        <!-- CUADERNO ABIERTO -->
+        <section id="notebook-shell" class="hidden notebook-page rounded-2xl p-6 sm:p-10 pl-14 sm:pl-16 border-4 border-white min-h-[540px]">
+            <!-- Espiral decorativa -->
+            <div class="spiral hidden sm:flex">
+                <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+                <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+                <div class="spiral-ring"></div><div class="spiral-ring"></div><div class="spiral-ring"></div>
+            </div>
+
+            <!-- PÁGINA 1: NAVIDAD (ARBOLITO DE CRAYOLA + ESTRELLA AL AZAR + CARTITA) -->
+            <div id="page-navidad" class="page-in">
+                <div class="flex flex-wrap justify-between items-center border-b-2 border-dashed border-rose-300 pb-3 mb-6 gap-2">
+                    <h2 class="text-3xl font-bold text-rose-500 hand">🎄 Feliz Navidad, Profe</h2>
+                    <span class="bg-rose-100 text-rose-700 px-3 py-1 rounded-full text-xs font-bold border border-rose-300">25 de diciembre</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <!-- Arbolito con estrella interactiva -->
+                    <div class="bg-emerald-50 border-4 border-dashed border-emerald-300 rounded-3xl p-5 flex flex-col items-center">
+                        <p class="text-xs font-bold text-emerald-700 bg-white px-3 py-1 rounded-full border border-emerald-200 mb-2">
+                            ¡Pícale a la estrella! ⭐
+                        </p>
+                        <!-- Botón estrella arriba del pino -->
+                        <button onclick="showRandomStarJoke()" class="star-btn text-5xl cursor-pointer focus:outline-none -mb-5 z-10" title="¡Dame clic!">
+                            ⭐
+                        </button>
+
+                        <!-- Tu arbolito de crayolas hecho por un niño -->
+                        <div class="relative w-48 h-64 flex items-center justify-center">
+                            <img src="12819136479145951633.png" alt="Arbolito de Navidad de Crayola" class="w-full h-full object-contain">
+                        </div>
+
+                        <!-- Notita de chistes/recuerdos al azar -->
+                        <div id="star-note" class="mt-4 w-full bg-amber-100 border-2 border-amber-400 rounded-2xl p-3 text-center hand text-lg text-slate-800 shadow-sm min-h-[72px] flex items-center justify-center">
+                            Toca la estrellita de arriba para sacar un chiste o recuerdo al azar ✨
+                        </div>
+                    </div>
+
+                    <!-- Cartita de Navidad editable -->
+                    <div class="bg-white/90 border-2 border-sky-300 rounded-2xl p-5 shadow-sm">
+                        <h3 class="text-xl font-bold text-sky-700 hand mb-2">💌 Mi cartita para usted:</h3>
+                        <p id="christmas-letter" class="hand text-xl text-slate-700 leading-relaxed whitespace-pre-line">
+                            <!-- Se llena desde DATOS EDITABLES abajo -->
+                        </p>
+                        <p class="hand text-xl text-rose-600 font-bold mt-4 text-right">
+                            Con cariño,<br><span id="letter-signature">Damián 🚂✨</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PÁGINA 2: AÑO NUEVO (12 CAJITAS, UNA POR CADA MES) -->
+            <div id="page-anonuevo" class="hidden page-in">
+                <div class="flex flex-wrap justify-between items-center border-b-2 border-dashed border-sky-300 pb-3 mb-5 gap-2">
+                    <h2 class="text-3xl font-bold text-sky-600 hand">🎆 12 Deseos para el Nuevo Año</h2>
+                    <span class="bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-xs font-bold border border-sky-300">Toca cada cajita</span>
+                </div>
+
+                <p class="hand text-xl text-slate-700 mb-5">
+                    Le dejé una cajita con un deseo bonito para cada mes del año. ¡Ábralas todas! 🎁
+                </p>
+
+                <!-- 12 cajitas de deseos -->
+                <div id="months-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-5"></div>
+
+                <!-- Cuadro de deseo abierto -->
+                <div id="month-wish-box" class="bg-amber-100 border-2 border-dashed border-amber-500 rounded-2xl p-4 text-center hand text-2xl text-slate-800 shadow-sm">
+                    Elige un mes para ver su deseo ✨
+                </div>
+            </div>
+
+            <!-- PÁGINA 3: ÁLBUM DE FOTOS -->
+            <div id="page-album" class="hidden page-in">
+                <div class="flex flex-wrap justify-between items-center border-b-2 border-dashed border-amber-400 pb-3 mb-6 gap-2">
+                    <h2 class="text-3xl font-bold text-amber-600 hand">📸 Nuestro Álbum de Recuerdos</h2>
+                    <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold border border-amber-300">Fotos de la prepa</span>
+                </div>
+
+                <div id="album-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* =========================================================
+           DATOS EDITABLES (AQUÍ CAMBIAS TODO FÁCIL, MI DAMIÁN)
+        ========================================================= */
+
+        // 1. Nombre del profe y firma
+        const PROFE_NOMBRE = "Miss Dayanna (la mejor miss de las misses del cbta)";
+        const MI_FIRMA = "Damián pro 🚂✨";
+
+        // 2. Cartita de Navidad
+        const CARTITA_NAVIDAD = `HOLAAAAA
+        Buen día, mi nombre es rusel y soy un guía explorador de la tribu 52 guarida 12... no es cierto miss soy Damián, quería darle algo lindo por navidad, usted se lo merece, es una increíble persona, es una persona llena de luz y se merece todo lo bueno del mundo, cuando sea grande me gustaría ser una persona tan fuerte, responsable, emocionalmente inteligente como usted, no sé si le guste este regalo espero que sí porque estoy pasando mi noche buena haciendo esto, usted es una persona muy querida, espero no lo olvide, sé que usted y yo nunca fuimos amigos cercanos, pero espero sepa que fué una maestra muy importante para mí, espero que el siguiente año todo le salga bien, y lo que le salga mal, sepa afrontarlo como usted siempre hace, feliz navidad y feliz próximo año nuevo miss`;
+
+        // 3. Chistes o recuerdos de la estrella (SALE UNO AL AZAR CADA VEZ)
+        const CHISTES_ESTRELLA = [
+            "Cómo le está llendo en su navidad? espero que bien padre",
+            "No tengo muchas anécdotas con usted, pero me esfuerzo por poner cosas en esta parte lo juro",
+            "Sinceramente espero que la vida la esté tratando lindo",
+            "Creo que hubiera sido muy lindo tenerla de tutora",
+            "Se acuerda cuando me puso ocho por accidente? casi me da un infarto lo juro, pero ahora me da risa",
+            "No sé mucho de estas cosas pero mi arcano de nacimiento es el mundo, no sé exactamente que significa",
+            "Sinceramente extraño mucho tenerla de maestra",
+            "Extraño mucho sus clases, las clases en el tec son aburridad, las suyas no",
+            "Usted es muy observadora sabe? a veces me sorprendía",
+            "Se acuerda de su cumpleaños? pues casi nos agarramos con el zavala porque estaba en junta, y como se atrve a estar en junta si teníamos que ir por su pastel de cumpleaños?",
+            "En su cumpleaños lo planeamos todo a ultimo minuto, le sorprendería saber lo estresante que fué la mision de comprar un pastel, pero valió la pena, también empeñé mi teléfono",
+            "Como se me acabaron las ideas aquí va un chiste de programador, cuantos damians se ocupan para cambiar un foco? ninguno ese es un problema de hardware y damian es programador... Ríase por favor",
+            "No creo que se acuerde, pero usted y yo nos conocimos cuando fuí a una exposicion de carreras en el cbta y yo estaba en la secundaría, no era nada sociable, y usted me ofreción un jamoncllo que hicieron los de alguna carrera, y yo estaba así como que ohh gracias, a mí no me gusta el jamoncillo, pero no quería ser descortes",
+            "Sinceramente espero que le guste esto, se me ocurrió ayer y me puse las pilas",
+            "Odiaba el olor del palo santo, pero ahora sinceramente lo extraño, era mejor que el aromatizante feo del tec",
+            "Sigue leyendo esto?"
+    ]
+
+        // 4. Las 12 cajitas de Año Nuevo (una por cada mes)
+        const DESEOS_12_MESES = [
+            { mes: "Enero", color: "bg-rose-400", deseo: "Espero que tenga un maravilloso inicio de año, aunque son poquitas vacaciones de invierno" },
+            { mes: "Febrero", color: "bg-pink-400", deseo: "Espero que le regalen algo lindo por san valentín" },
+            { mes: "Marzo", color: "bg-orange-400", deseo: "Meh nada importante pasa en marzo que yo sepa, espero que se encuentre 1000 pesos, no, eso le dije al zavala, espero que se encuentre 2000" },
+            { mes: "Abril", color: "bg-amber-400", deseo: "Tampoco pasa nada interesante en abril, rayos, creo que es el mes de las jornadas, así que espero que ganen muchos lugares" },
+            { mes: "Mayo", color: "bg-lime-500", deseo: "Creo que en este mes es su cumpleaños, espero que sí porque así lo tengo agendado, así que espero que pase un maravilloso cumpleaños y le regalen pastel" },
+            { mes: "Junio", color: "bg-emerald-500", deseo: "Meh nada importante que yo sepa pasa en junio, así que espero que le pase algo maravilloso, si sí le pasa es que soy vidente" },
+            { mes: "Julio", color: "bg-teal-500", deseo: "El 15 de este mes es un año desde que nos graduamos, espero que el semestre haya sido lindo para usted" },
+            { mes: "Agosto", color: "bg-cyan-500", deseo: "En agosto espero que la pase lindo en vacaciones, espero que descanse y se divierta mucho" },
+            { mes: "Septiembre", color: "bg-sky-500", deseo: "Espero que el 22 de septiembre cante September de Earth, wind and fire así de que Baaiaaa dancing in september, es en serio, esa canción es una dosis directa de dopamina JAJAJAJA... Y que se acuerde de mi cumpleaños" },
+            { mes: "Octubre", color: "bg-indigo-500", deseo: "En octubre ya casi se va acabando el año, espero que cuando se de cuenta de que ya se va a acabar, voltee atrás y recuerde todo lo lindo que ya le ha pasado en el año" },
+            { mes: "Noviembre", color: "bg-violet-500", deseo: "En noviembre espero que se acuerde de este regalo y vea cuales de mis deseos se hicieron reales" },
+            { mes: "Diciembre", color: "bg-fuchsia-500", deseo: "Y en diciembre espero volver a darle este regalo" }
+        ];
+
+        // 5. Fotos del álbum (sube tus fotos junto al index.html y pon su nombre)
+        const FOTOS_ALBUM = [
+            { src: "missdayannafoto1.jpeg", caption: "No sé porque pero en esta foto parecía que iban a una revelación de género, así como soy la miss y pienso que va a ser niña", rot: "-rotate-2" },
+            { src: "missdayannafoto2.jpeg", caption: "Esta foto no tiene nada especial, pero me gustaba mucho tomarle foto a su salón, es el más lindo", rot: "rotate-2" },
+            { src: "missdayannafoto3.jpeg", caption: "No tiene la mejor calidad, pero creo que sted se veía bien", rot: "-rotate-1" },
+            { src: "missdayannafoto4.jpeg", caption: "Por eso digo, su salon es el más lindo", rot: "-rotate-1" },
+            { src: "missdayannafoto5.jpeg", caption: "Es lindo el hecho de que está en la foto de graduación, se lo merece, nos dió clases todos los semestres (bueno, en primero a mí no)", rot: "rotate-1" },
+            { src: "missdayannafoto6.jpeg", caption: "Mire mire, fotito en la posada, recuerdo que esa vez hubo toro mecánico", rot: "-rotate-1" },
+            { src: "missdayannafoto7.jpeg", caption: "Esa es de cuando estábamos poniendo el arbolito, es fué divertido, le pegué un pedazo de cinta al zavala y no se dió cuenta", rot: "rotate-1" },
+            { src: "fotoprofezavala8.jpeg", caption: "Como no tengo más fotos de usted, mire esta foto del zavala", rot: "-rotate-1" }
+        ];
+
+        /* =========================================================
+           LÓGICA DE LA PÁGINA
+        ========================================================= */
+
+        document.getElementById('cover-profe-name').textContent = PROFE_NOMBRE;
+        document.getElementById('christmas-letter').textContent = CARTITA_NAVIDAD;
+        document.getElementById('letter-signature').textContent = MI_FIRMA;
+
+        let lastJokeIdx = -1;
+        function showRandomStarJoke() {
+            if (!CHISTES_ESTRELLA.length) return;
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * CHISTES_ESTRELLA.length);
+            } while (CHISTES_ESTRELLA.length > 1 && idx === lastJokeIdx);
+            lastJokeIdx = idx;
+            document.getElementById('star-note').textContent = CHISTES_ESTRELLA[idx];
+        }
+
+        function openNotebook() {
+            document.getElementById('page-cover').classList.add('hidden');
+            document.getElementById('tabs-bar').classList.remove('hidden');
+            document.getElementById('notebook-shell').classList.remove('hidden');
+            goPage('navidad');
+        }
+        function closeNotebook() {
+            document.getElementById('tabs-bar').classList.add('hidden');
+            document.getElementById('notebook-shell').classList.add('hidden');
+            document.getElementById('page-cover').classList.remove('hidden');
+        }
+        function goPage(page) {
+            const pages = ['navidad', 'anonuevo', 'album'];
+            pages.forEach(p => {
+                document.getElementById(`page-${p}`).classList.toggle('hidden', p !== page);
+                const btn = document.getElementById(`tab-${p}`);
+                btn.classList.toggle('ring-2', p === page);
+                btn.classList.toggle('ring-white', p === page);
+            });
+        }
+
+        document.getElementById('months-grid').innerHTML = DESEOS_12_MESES.map((item, i) => `
+            <button onclick="openMonthBox(${i})" class="${item.color} hover:brightness-110 text-white font-bold rounded-2xl p-4 shadow-md border-2 border-white transition transform hover:scale-105 flex flex-col items-center gap-1">
+                <span class="text-2xl">🎁</span>
+                <span class="text-sm">${item.mes}</span>
+            </button>
+        `).join('');
+
+        function openMonthBox(idx) {
+            const item = DESEOS_12_MESES[idx];
+            document.getElementById('month-wish-box').innerHTML = `
+                <strong class="text-sky-700">${item.mes}:</strong> ${item.deseo}
+            `;
+        }
+
+        document.getElementById('album-grid').innerHTML = FOTOS_ALBUM.map(f => `
+            <div class="polaroid rounded-lg ${f.rot}">
+                <img src="${f.src}" alt="${f.caption}" class="w-full h-44 object-cover rounded">
+                <p class="hand text-lg text-center text-slate-700 mt-2">${f.caption}</p>
+            </div>
+        `).join('');
+    </script>
+</body>
+</html>
